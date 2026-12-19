@@ -1031,6 +1031,9 @@
 
         function getNextDec19() {
             const now = new Date();
+            const isSameDay = now.getMonth() === 11 && now.getDate() === 19;
+            if (isSameDay) return now;
+
             let target = new Date(now.getFullYear(), 11, 19, 0, 0, 0);
             if (now > target) target = new Date(now.getFullYear() + 1, 11, 19, 0, 0, 0);
             return target;
